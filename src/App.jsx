@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom"
 import Layout from "./components/Layout"
+import RotaProtegida from "./components/RotaProtegida"
 import Inicio from "./pages/Inicio"
 import Login from "./pages/Login"
 import Cadastro from "./pages/Cadastro"
@@ -25,20 +26,23 @@ export default function App(){
                     <Route path="/" element={<Inicio/>}/>
                     <Route path="/login" element={<Login/>}/>
                     <Route path="/cadastro" element={<Cadastro/>}/>
-                    <Route path="/dashboard" element={<Dashboard/>}/>
-                    <Route path="/criar-quiz" element={<CriarQuiz/>}/>
-                    <Route path="/adicionar-perguntas" element={<AdicionarPerguntas/>}/>
                     <Route path="/entrar-jogo" element={<EntrarJogo/>}/>
                     <Route path="/sala-espera" element={<SalaEspera/>}/>
                     <Route path="/jogar" element={<Jogar/>}/>
                     <Route path="/resultado" element={<Resultado/>}/>
-                    <Route path="/recuperar-senha" element={<RecuperarSenha/>}/>
-                    <Route path="/meus-quizzes" element={<MeusQuizzes/>}/>
-                    <Route path="/visualizar-quiz" element={<VisualizarQuiz/>}/>
-                    <Route path="/perfil" element={<Perfil/>}/>
-                    <Route path="/historico" element={<Historico/>}/>
                     <Route path="/ranking" element={<Ranking/>}/>
-                    <Route path="/configuracoes" element={<Configuracoes/>}/>
+                    <Route path="/recuperar-senha" element={<RecuperarSenha/>}/>
+                    <Route element={<RotaProtegida/>}>
+                        <Route path="/dashboard" element={<Dashboard/>}/>
+                        <Route path="/criar-quiz" element={<CriarQuiz/>}/>
+                        <Route path="/adicionar-perguntas" element={<AdicionarPerguntas/>}/>
+                        <Route path="/meus-quizzes" element={<MeusQuizzes/>}/>
+                        <Route path="/visualizar-quiz/:id" element={<VisualizarQuiz/>}/>
+                        <Route path="/perfil" element={<Perfil/>}/>
+                        <Route path="/historico" element={<Historico/>}/>
+                        <Route path="/configuracoes" element={<Configuracoes/>}/>
+                    </Route>
+                    <Route path="*" element={<section className="pagina"><h1>Página não encontrada</h1></section>}/>
                 </Route>
             </Routes>
         </BrowserRouter>
