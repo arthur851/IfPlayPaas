@@ -18,6 +18,7 @@ import Perfil from "./pages/Perfil"
 import Historico from "./pages/Historico"
 import Ranking from "./pages/Ranking"
 import Configuracoes from "./pages/Configuracoes"
+import AtualizarPergunta from "./pages/AtualizarPergunta"
 export default function App(){
     return(
         <BrowserRouter>
@@ -38,6 +39,7 @@ export default function App(){
                         <Route path="/adicionar-perguntas" element={<AdicionarPerguntas/>}/>
                         <Route path="/meus-quizzes" element={<MeusQuizzes/>}/>
                         <Route path="/visualizar-quiz/:id" element={<VisualizarQuiz/>}/>
+                        <Route path="/atualizar-pergunta/:quizId/:perguntaId" element={<AtualizarPergunta/>}/>
                         <Route path="/perfil" element={<Perfil/>}/>
                         <Route path="/historico" element={<Historico/>}/>
                         <Route path="/configuracoes" element={<Configuracoes/>}/>

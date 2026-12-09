@@ -1,3 +1,4 @@
+
 import { api, json } from "./api"
 export function listarQuizzes(){
     return api("/quizzes")
@@ -13,4 +14,7 @@ export function listarPerguntas(id){
 }
 export function criarPergunta(id,dados){
     return json("POST",`/quizzes/${id}/perguntas`,dados)
+}
+export function atualizarPergunta(quizId,perguntaId,dados){
+    return json("PATCH",`/quizzes/${quizId}/perguntas/${perguntaId}`,dados)
 }
