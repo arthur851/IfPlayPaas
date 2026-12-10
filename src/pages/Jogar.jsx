@@ -23,6 +23,8 @@ export default function Jogar({ onResponder }){
     const perguntas = partida?.quiz?.perguntas ?? []
     const indice = Number(partida?.pergunta_atual ?? 0)
     const pergunta = perguntas[indice]
+    const progresso = partida?.progresso_rodada
+    const podeAvancar = Boolean(progresso?.podeAvancar)
     const tempoLimite = Number(pergunta?.tempo_limite ?? 30)
     const respostaAtual = pergunta ? respostas[pergunta.id] : null
     const respondido = Boolean(respostaAtual)
@@ -133,7 +135,7 @@ export default function Jogar({ onResponder }){
         }
     }
     async function proxima(){
-        if(!anfitriao || avancando || !pergunta) return
+        if(!anfitriao || avancando || !podeAvancar || !pergunta) return
         setAvancando(true)
         setErro("")
         try{
@@ -167,6 +169,16 @@ export default function Jogar({ onResponder }){
                 <h2>{tempoLimite>0 ? `${Math.floor(tempoRestante/60)}:${String(tempoRestante%60).padStart(2,"0")}` : "Sem limite de tempo"}</h2>
                 {tempoLimite>0 && <progress value={tempoRestante} max={tempoLimite}/>}
             </div>
+            {anfitriao && progresso && (
+                <div className="progresso-participantes">
+                    <h3>Respostas da rodada</h3>
+                    <p>{progresso.totalRespostas} de {progresso.totalParticipantes} participantes responderam.</p>
+                    <progress value={progresso.totalRespostas} max={Math.max(1,progresso.totalParticipantes)}/>
+                    {!podeAvancar && <p>Aguardando {progresso.pendentes} participante(s) ou o término do tempo.</p>}
+                    {progresso.todosResponderam && <p>Todos responderam! Você já pode continuar.</p>}
+                    {progresso.tempoEsgotado && !progresso.todosResponderam && <p>Tempo esgotado! Você já pode continuar.</p>}
+                </div>
+            )}
             {anfitriao && <p>Você está controlando as rodadas desta partida.</p>}
             <div className="respostas">
                 {pergunta.alternativas?.map((alternativa,i)=>(
@@ -184,8 +196,8 @@ export default function Jogar({ onResponder }){
             )}
             {!anfitriao && tempoEsgotado && !respondido && <p>Tempo esgotado! Aguarde a próxima rodada.</p>}
             {anfitriao && (
-                <button className="botao" onClick={proxima} disabled={avancando}>
-                    {avancando ? "Processando..." : indice+1<perguntas.length ? "Próxima pergunta" : "Encerrar partida"}
+                <button className="botao" onClick={proxima} disabled={avancando || !podeAvancar}>
+                    {avancando ? "Processando..." : !podeAvancar ? "Aguardando respostas..." : indice+1<perguntas.length ? "Próxima pergunta" : "Encerrar partida"}
                 </button>
             )}
             {!anfitriao && <p>Pontuação inicial: {participante?.pontuacao ?? 0}</p>}
