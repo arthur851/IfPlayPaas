@@ -23,3 +23,6 @@ export function buscarResultado(id){
 export function buscarRanking(id){
     return api(`/partidas/${id}/ranking`)
 }
+export function buscarPartidaAtiva(){
+    return api("/partidas/ativa")
+}
